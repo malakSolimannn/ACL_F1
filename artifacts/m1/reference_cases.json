@@ -1,0 +1,74 @@
+[
+  {
+    "label": "confident correct podium",
+    "raceId": 1111,
+    "driverId": 830,
+    "race": "2023 Dutch Grand Prix",
+    "driver": "Max Verstappen",
+    "record": {
+      "grid": 1.0,
+      "field_size": 19.0,
+      "quali_pos": 1.0,
+      "quali_gap_pct": 0.0,
+      "drv_podium_last10": 1.0,
+      "drv_finish_last5": 1.0,
+      "drv_podium_career": 0.5085714285714286,
+      "drv_races_before": 175.0,
+      "con_podium_last10": 0.75,
+      "con_races_before": 360.0,
+      "drv_std_pos": 1.0,
+      "drv_std_points_share": 1.0,
+      "con_std_pos": 1.0,
+      "con_std_points_share": 1.0
+    },
+    "expected_probability": 0.8588107704312276
+  },
+  {
+    "label": "missed podium (false negative)",
+    "raceId": 1141,
+    "driverId": 842,
+    "race": "2024 S\u00e3o Paulo Grand Prix",
+    "driver": "Pierre Gasly",
+    "record": {
+      "grid": 13.0,
+      "field_size": 19.0,
+      "quali_pos": 15.0,
+      "quali_gap_pct": 7.211797853845692,
+      "drv_podium_last10": 0.0,
+      "drv_finish_last5": 13.2,
+      "drv_podium_career": 0.02666666666666667,
+      "drv_races_before": 150.0,
+      "con_podium_last10": 0.0,
+      "con_races_before": 86.0,
+      "drv_std_pos": 16.0,
+      "drv_std_points_share": 0.024861878453038673,
+      "con_std_pos": 9.0,
+      "con_std_points_share": 0.024734982332155476
+    },
+    "expected_probability": 0.005025675075467648
+  },
+  {
+    "label": "false alarm (false positive)",
+    "raceId": 1083,
+    "driverId": 830,
+    "race": "2022 British Grand Prix",
+    "driver": "Max Verstappen",
+    "record": {
+      "grid": 2.0,
+      "field_size": 20.0,
+      "quali_pos": 2.0,
+      "quali_gap_pct": 0.0,
+      "drv_podium_last10": 0.8,
+      "drv_finish_last5": 1.4,
+      "drv_podium_career": 0.44666666666666666,
+      "drv_races_before": 150.0,
+      "con_podium_last10": 0.65,
+      "con_races_before": 335.0,
+      "drv_std_pos": 1.0,
+      "drv_std_points_share": 1.0,
+      "con_std_pos": 1.0,
+      "con_std_points_share": 1.0
+    },
+    "expected_probability": 0.8368048706515081
+  }
+]

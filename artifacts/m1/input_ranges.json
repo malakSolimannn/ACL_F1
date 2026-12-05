@@ -1,0 +1,119 @@
+{
+  "grid": {
+    "min": 0.0,
+    "max": 34.0,
+    "p01": 1.0,
+    "p99": 26.0,
+    "median": 12.0,
+    "missing_pct": 0.0
+  },
+  "field_size": {
+    "min": 10.0,
+    "max": 34.0,
+    "p01": 15.0,
+    "p99": 30.0,
+    "median": 22.0,
+    "missing_pct": 0.0
+  },
+  "quali_pos": {
+    "min": 1.0,
+    "max": 26.0,
+    "p01": 1.0,
+    "p99": 24.0,
+    "median": 11.0,
+    "missing_pct": 57.6
+  },
+  "quali_gap_pct": {
+    "min": 0.0,
+    "max": 922.861981371719,
+    "p01": 0.0,
+    "p99": 12.453520180899918,
+    "median": 1.835955104405862,
+    "missing_pct": 58.2
+  },
+  "drv_podium_last10": {
+    "min": 0.0,
+    "max": 1.0,
+    "p01": 0.0,
+    "p99": 0.8,
+    "median": 0.0,
+    "missing_pct": 2.4
+  },
+  "drv_finish_last5": {
+    "min": 1.0,
+    "max": 35.8,
+    "p01": 1.8,
+    "p99": 24.8,
+    "median": 12.2,
+    "missing_pct": 2.4
+  },
+  "drv_podium_career": {
+    "min": 0.0,
+    "max": 1.0,
+    "p01": 0.0,
+    "p99": 0.6163285379725659,
+    "median": 0.047619047619047616,
+    "missing_pct": 2.4
+  },
+  "drv_races_before": {
+    "min": 0.0,
+    "max": 403.0,
+    "p01": 0.0,
+    "p99": 301.0,
+    "median": 48.0,
+    "missing_pct": 0.0
+  },
+  "con_podium_last10": {
+    "min": 0.0,
+    "max": 1.0,
+    "p01": 0.0,
+    "p99": 0.75,
+    "median": 0.05,
+    "missing_pct": 1.0
+  },
+  "con_races_before": {
+    "min": 0.0,
+    "max": 1099.0,
+    "p01": 1.0,
+    "p99": 975.0,
+    "median": 103.0,
+    "missing_pct": 0.0
+  },
+  "drv_std_pos": {
+    "min": 1.0,
+    "max": 102.0,
+    "p01": 1.0,
+    "p99": 42.0,
+    "median": 12.0,
+    "missing_pct": 11.8
+  },
+  "drv_std_points_share": {
+    "min": 0.0,
+    "max": 1.0,
+    "p01": 0.0,
+    "p99": 1.0,
+    "median": 0.08333333333333333,
+    "missing_pct": 11.8
+  },
+  "con_std_pos": {
+    "min": 1.0,
+    "max": 20.0,
+    "p01": 1.0,
+    "p99": 16.0,
+    "median": 6.0,
+    "missing_pct": 11.8
+  },
+  "con_std_points_share": {
+    "min": 0.0,
+    "max": 1.0,
+    "p01": 0.0,
+    "p99": 1.0,
+    "median": 0.14285714285714285,
+    "missing_pct": 11.8
+  },
+  "_notes": {
+    "grid_above_field_size_rows": 71,
+    "quali_gap_pct_cap": 11.539592282392345,
+    "population": "starters only, Indianapolis 500 removed, 1950-2024"
+  }
+}

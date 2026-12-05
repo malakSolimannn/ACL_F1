@@ -1,7 +1,11 @@
+neo4j>=5.14
 pandas
 numpy
-matplotlib
-seaborn
-scikit-learn
+joblib
+# The model was saved with Milestone 1's scikit-learn. Pin the SAME version here:
+# copy it from artifacts/m1/versions.json after running the export cell.
+scikit-learn==1.6.1
 shap
 lime
+streamlit
+pytest
