@@ -894,14 +894,14 @@ LIMIT 1
 _add(Template(
     name="lookup_drivers",
     intent="_lookup",
-    description="All drivers with their seasons, to resolve names and ask about ambiguous ones.",
+    description="All drivers with their seasons and race count, to resolve names and ask about ambiguous ones.",
     cypher="""
 MATCH (d:Driver)
 OPTIONAL MATCH (d)<-[:BY_DRIVER]-(:Result)-[:FOR_RACE]->(r:Race)
-WITH d, min(r.year) AS First_Season, max(r.year) AS Last_Season
+WITH d, min(r.year) AS First_Season, max(r.year) AS Last_Season, count(DISTINCT r) AS Races
 RETURN d.driverId AS driverId, d.forename AS forename, d.surname AS surname,
        d.code AS code, d.driverRef AS driverRef, d.nationality AS nationality,
-       First_Season, Last_Season
+       First_Season, Last_Season, Races
 ORDER BY driverId
 LIMIT 2000
 """,
@@ -915,10 +915,10 @@ _add(Template(
     cypher="""
 MATCH (c:Constructor)
 OPTIONAL MATCH (c)<-[:FOR_CONSTRUCTOR]-(:Result)-[:FOR_RACE]->(r:Race)
-WITH c, min(r.year) AS First_Season, max(r.year) AS Last_Season
+WITH c, min(r.year) AS First_Season, max(r.year) AS Last_Season, count(DISTINCT r) AS Races
 RETURN c.constructorId AS constructorId, c.constructor_name AS name,
        c.constructorRef AS constructorRef, c.constructor_nationality AS nationality,
-       First_Season, Last_Season
+       First_Season, Last_Season, Races
 ORDER BY constructorId
 LIMIT 1000
 """,
@@ -932,9 +932,11 @@ _add(Template(
     cypher="""
 MATCH (c:Circuit)
 OPTIONAL MATCH (r:Race)-[:AT_CIRCUIT]->(c)
-WITH c, collect(DISTINCT r.name) AS race_names
+WITH c, collect(DISTINCT r.name) AS race_names, min(r.year) AS First_Year,
+     max(r.year) AS Last_Year, count(r) AS Races
 RETURN c.circuitId AS circuitId, c.circuitRef AS circuitRef, c.circuit_name AS name,
-       c.circuit_loc AS location, c.circuit_country AS country, race_names
+       c.circuit_loc AS location, c.circuit_country AS country, race_names,
+       First_Year, Last_Year, Races
 ORDER BY circuitId
 LIMIT 500
 """,
@@ -947,8 +949,9 @@ _add(Template(
     description="Every Grand Prix name with the seasons it was held.",
     cypher="""
 MATCH (r:Race)
-WITH r.name AS name, min(r.year) AS First_Year, max(r.year) AS Last_Year, count(r) AS Editions
-RETURN name, First_Year, Last_Year, Editions
+WITH r.name AS name, min(r.year) AS First_Year, max(r.year) AS Last_Year, count(r) AS Editions,
+     collect(DISTINCT r.year) AS Years
+RETURN name, First_Year, Last_Year, Editions, Years
 ORDER BY name
 LIMIT 500
 """,

@@ -1,7 +1,8 @@
 # F1 Graph-RAG Assistant (Milestone 3)
 
-Status: **step 1 done** — intents, slot contract, Cypher template library, retrieval router,
-Milestone 1 model export. Chat UI, classifiers, LLM layer and prediction view come next.
+Status: **steps 1-2 done** — retrieval layer (templates, router, M1 model export) and input
+preprocessing (entity extraction, two intent classifiers, session cache). LLM layer, prediction
+view and the Streamlit app come next.
 
 ## Repository layout
 
@@ -13,6 +14,15 @@ src/kg/intents.py          11 intents, slot contract, 4 question types per inten
 src/kg/templates.py        33 parameterised Cypher templates (+ subgraph queries)
 src/kg/db.py               Neo4j client: parameter validation, rows, subgraph extraction
 src/kg/router.py           intent + slots + message -> template(s), clarifications, fallbacks
+src/nlp/gazetteer.py       every driver / team / circuit / race name and alias, built from the graph
+src/nlp/entities.py        entity extraction: names, aliases, seasons, positions, ambiguity
+src/nlp/intent_rules.py    intent classifier 1: keyword + paraphrase patterns
+src/nlp/intent_embed.py    intent classifier 2: embedding similarity (MiniLM), min score + margin
+src/nlp/intent_examples.py example phrasings per intent (what the classifiers are built from)
+src/nlp/scope.py           out-of-scope rules and follow-up detection (shared by both classifiers)
+src/nlp/session.py         session entity cache: follow-ups replace only the slot they name
+src/nlp/pipeline.py        message + session -> intent + slots, or a clarifying question
+data/intent_test_set.csv   98 labelled questions (>= 4 per intent) for the intent comparison
 scripts/                   live checks against the graph
 tests/                     offline tests (no database needed)
 ```
@@ -33,6 +43,15 @@ cp config.example.txt config.txt                       # then put the real URI /
 | Every template on the live graph + cross-check vs Milestone 2 | `python -m scripts.check_templates_live --queries scripts/milestone2_queries.txt` |
 | 36 question types end to end, writes the report table | `python -m scripts.run_question_types` |
 | Saved model loads and reproduces Milestone 1 | `python -m scripts.check_m1_artifacts` |
+
+## Step 2 commands
+
+| What | Command |
+|---|---|
+| Build the name index from the graph (once) | `python -m scripts.build_gazetteer` |
+| Compare the two intent classifiers (accuracy + confusion matrices) | `python -m scripts.eval_intents` |
+| Scripted conversations on the live graph | `python -m scripts.check_nlp_live` |
+| Chat in the terminal (no LLM yet) | `python -m scripts.chat_cli` |
 
 ## Facts for the README the brief asks for (keep these lines in the final README)
 

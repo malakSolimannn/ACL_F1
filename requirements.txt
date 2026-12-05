@@ -9,3 +9,5 @@ shap
 lime
 streamlit
 pytest
+sentence-transformers
+matplotlib
