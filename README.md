@@ -1,11 +1,39 @@
 # F1 Graph-RAG Assistant (Milestone 3)
 
-Status: **steps 1-4 done** — retrieval layer, input preprocessing, LLM layer, and the podium prediction
-explainer. The Streamlit app comes next.
+A Formula 1 assistant that answers questions from the Milestone 2 Neo4j knowledge graph (Graph-RAG with
+fixed Cypher templates and two language models side by side) and explains podium predictions of the
+saved Milestone 1 model.
+
+## Run the application
+
+```bash
+pip install -r requirements.txt          # Streamlit 1.50 or newer: pip install -U streamlit
+streamlit run app.py                     # opens http://localhost:8501
+```
+
+`config.txt` (not committed) must hold the Neo4j `URI`, `USERNAME`, `PASSWORD` and `GROQ_API_KEY`.
+Without a key the app still works: each answer column shows "API connection error" and the facts read
+directly from the retrieved results.
+
+* **Chat view** - ask a question; both chosen models answer side by side (labelled by model id).
+  Open *Retrieval trace* to see the intent, the extracted entities, the entity cache before / after,
+  the subgraph (drawing, node table, edge table, relationship statements) or the value, the Cypher query,
+  its parameters and the raw rows. Out-of-domain questions get a refusal and no trace.
+  The sidebar shows the entity cache, so "And in 2020?" visibly reuses the previous driver or team.
+* **Prediction view** - ask "Predict Norris at the 2024 Miami Grand Prix starting from P3" in the chat
+  (the view opens pre-filled: black = your values, gray = race data or typical values), or fill the
+  manual form. Press Predict: probability, class, actual finish (when the race is known), the SHAP/LIME
+  plot beside the language-model explanations. Missing or out-of-range values are refused with a message
+  and no probability.
+* Every turn (chat and prediction) is logged to `logs/turns.jsonl`: message, intent, entities, template,
+  Cypher, results, prompt, answer, model, latency, tokens.
 
 ## Repository layout
 
 ```
+app.py                     the Streamlit application (chat view + prediction view)
+.streamlit/config.toml     the app's theme (colours, fonts)
+src/app/core.py            integration: one chat turn / one prediction end to end, trace, logging
 config.txt                 Neo4j credentials (NOT committed; copy config.example.txt)
 artifacts/m1/              saved Milestone 1 model + preprocessing (from the export cell)
 m1_export/                 cell to paste at the end of the Milestone 1 notebook
@@ -83,6 +111,13 @@ cp config.example.txt config.txt                       # then put the real URI /
 | Predict from a chat message | `python -m scripts.predict_cli "Predict Norris at the 2024 Miami Grand Prix starting from P3"` |
 | Predict from manual values | `python -m scripts.predict_cli --manual grid=14 field_size=20 quali_pos=14` |
 | Explanation comparison + fidelity | `python -m scripts.eval_explanations` |
+
+## Step 5 commands
+
+| What | Command |
+|---|---|
+| The application | `streamlit run app.py` |
+| App tests (core + the Streamlit app run headless) | `pytest -q tests/test_app.py` |
 
 API keys go in `config.txt` (e.g. `GROQ_API_KEY=...`) or environment variables; `config.txt` is git-ignored.
 

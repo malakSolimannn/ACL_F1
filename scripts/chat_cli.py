@@ -11,6 +11,7 @@ then both models' answers. Every turn is logged to logs/turns.jsonl.
 """
 import argparse
 
+from src.app.core import DEPLOYED_PROMPT
 from src.kg.db import KGClient
 from src.kg.router import retrieve
 from src.llm.answer import build_context, generate_answer
@@ -89,7 +90,7 @@ def show_turn(message, pre, gaz, client, state, llm=None, specs=(), mode="few", 
     if r.status == "ok" and llm is not None:
         ctx = build_context(message, p, r, gaz)
         for spec in specs:
-            a = generate_answer(llm, spec, ctx, mode=mode)
+            a = generate_answer(llm, spec, ctx, mode=mode, version=DEPLOYED_PROMPT)
             answers.append(a)
             head = f"[{spec.id}]" + (f" {a.display_error}" if a.display_error else f" {a.latency_ms:.0f} ms, {a.input_tokens} in / {a.output_tokens} out tokens")
             print(f"\n  {head}\n  {a.text}")

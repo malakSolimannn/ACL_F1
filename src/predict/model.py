@@ -105,12 +105,15 @@ class Predictor:
 
     # ------------------------------------------------------------------ plots for the interface
     @staticmethod
-    def plot(pred, max_features=10):
+    def plot(pred, max_features=10, vertical=False):
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         n_lime = 1 if pred.lime else 0
-        fig, axes = plt.subplots(1, 1 + n_lime, figsize=(11 if n_lime else 6.5, 4.2))
+        if vertical:                                   # the app: SHAP above LIME, in a half-width column
+            fig, axes = plt.subplots(1 + n_lime, 1, figsize=(7, 8.4 if n_lime else 4.2))
+        else:
+            fig, axes = plt.subplots(1, 1 + n_lime, figsize=(11 if n_lime else 6.5, 4.2))
         axes = np.atleast_1d(axes)
         rows = pred.contributions[:max_features][::-1]
         names = [f"{r['label']} = {_fmt(r['value'])}" for r in rows]

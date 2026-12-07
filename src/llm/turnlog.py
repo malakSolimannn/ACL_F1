@@ -47,6 +47,32 @@ class TurnLogger:
         }
         if extra:
             rec.update(extra)
+        return self._write(rec)
+
+    def log_prediction(self, fields, info, outcome, answers=()):
+        """A prediction-view turn: inputs with their source, refusal or probability, facts, explanations."""
+        ctx = outcome.context or {}
+        rec = {
+            "time": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "session": self.session_id,
+            "message": "[prediction view] " + (info.get("who") or "manual input")
+                       + (" - " + info["race_label"] if info.get("race_label") else ""),
+            "status": "refused" if outcome.errors else "prediction",
+            "intent": "podium_prediction",
+            "inputs": {k: v for k, v in fields.items()},
+            "errors": outcome.errors,
+            "probability": ctx.get("probability"), "class": ctx.get("predicted"), "actual": outcome.actual,
+            "up": ctx.get("up"), "down": ctx.get("down"),
+            "retrieval": [{"template": r.template, "cypher": r.cypher, "params": r.params, "rows": r.rows,
+                           "latency_ms": r.latency_ms} for r in outcome.facts],
+            "answers": [{"model": a.model_id, "ok": a.ok, "answer": a.text, "display_error": a.display_error,
+                         "error_detail": a.error_detail, "mode": a.mode, "prompt": a.messages,
+                         "latency_ms": a.latency_ms, "input_tokens": a.input_tokens,
+                         "output_tokens": a.output_tokens, "cached": a.cached} for a in answers],
+        }
+        return self._write(rec)
+
+    def _write(self, rec):
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
         return rec

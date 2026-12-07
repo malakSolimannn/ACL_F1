@@ -1,0 +1,29 @@
+# Look of the app (Section 5). Colours follow F1 timing screens:
+# purple = the accent (fastest lap), green = pushed the podium chance up, amber = pushed it down.
+[theme]
+base = "light"
+primaryColor = "#7A3FE0"
+backgroundColor = "#F6F7F9"
+secondaryBackgroundColor = "#ECEFF3"
+textColor = "#1F2630"
+linkColor = "#7A3FE0"
+borderColor = "#DCE1E8"
+showWidgetBorder = true
+baseRadius = "0.4rem"
+font = "Titillium Web:https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap, sans-serif"
+headingFont = "Titillium Web:https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap, sans-serif"
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap, monospace"
+codeBackgroundColor = "#EEF0F4"
+dataframeHeaderBackgroundColor = "#ECEFF3"
+
+[theme.sidebar]
+backgroundColor = "#232A35"
+secondaryBackgroundColor = "#2E3643"
+textColor = "#E9ECF1"
+borderColor = "#3A4352"
+primaryColor = "#A57BF3"
+codeBackgroundColor = "#2E3643"
+
+[client]
+toolbarMode = "minimal"
