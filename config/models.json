@@ -1,0 +1,21 @@
+{
+  "_comment": "Models the assistant can compare. Ids change on free tiers: run  python -m scripts.list_models  to check which ones your keys can use. Keys live in config.txt (not committed) or environment variables.",
+  "models": [
+    {"id": "gpt-oss-120b", "provider": "groq", "model": "openai/gpt-oss-120b",
+     "family": "OpenAI GPT-OSS", "size": "120B MoE (~5B active)",
+     "params": {"reasoning_effort": "low", "include_reasoning": false}, "enabled": true},
+    {"id": "gpt-oss-20b", "provider": "groq", "model": "openai/gpt-oss-20b",
+     "family": "OpenAI GPT-OSS", "size": "20B MoE (~4B active)",
+     "params": {"reasoning_effort": "low", "include_reasoning": false}, "enabled": true},
+    {"id": "qwen3.8-27b", "provider": "groq", "model": "qwen/qwen3.8-27b",
+     "family": "Alibaba Qwen", "size": "27B dense",
+     "params": {"reasoning_effort": "none"}, "enabled": true},
+    {"id": "llama3.2-3b-local", "provider": "ollama", "model": "llama3.2:3b",
+     "family": "Meta Llama", "size": "3B dense (runs on the laptop)",
+     "params": {}, "enabled": false},
+    {"id": "gemini-flash-lite", "provider": "gemini", "model": "gemini-2.5-flash-lite",
+     "family": "Google Gemini", "size": "small (not disclosed)",
+     "params": {}, "enabled": false}
+  ],
+  "default_pair": ["gpt-oss-120b", "qwen3.8-27b"]
+}

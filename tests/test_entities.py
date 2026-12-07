@@ -90,3 +90,9 @@ def test_resolve_choice():
     assert EX.resolve_choice("Mick Schumacher please", cands)[1] == 854
     assert EX.resolve_choice("the second one", cands)[1] == 31
     assert EX.resolve_choice("who knows", cands) is None
+
+
+def test_f1_words_are_not_surnames():
+    assert "driverId" not in EX.extract("Which driver gained the most places at Monza in 2021?").slots
+    assert "driverId" not in EX.extract("How many pit stops did each driver make in the 2021 Hungarian Grand Prix?").slots
+    assert EX.extract("How many races did Paddy Driver start?").slots["driverId"] == 707     # full name still works

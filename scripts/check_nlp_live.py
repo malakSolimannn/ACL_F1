@@ -83,7 +83,7 @@ def main():
             p = pre.process(msg, state)
             status, rows = p.status, []
             if p.status == "ok":
-                r = retrieve(client, p.intent, p.slots, msg)
+                r = retrieve(client, p.intent, p.slots, p.keyword_text)
                 status = {"ok": "ok", "clarify": "clarify_router"}.get(r.status, r.status)
                 runs = [x for x in r.runs if x.template != "resolve_race"]
                 rows = runs[0].rows if runs else []

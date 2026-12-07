@@ -37,6 +37,7 @@ class Preprocessed:
     slots: dict = field(default_factory=dict)
     message: str = ""
     intent_source: str = ""          # classifier | cache | clarification
+    keyword_text: str = ""           # text the router reads keywords from ("And 2018?" keeps "Who won ...")
     followup: bool = False
     extraction: object = None
     classifier: dict = field(default_factory=dict)   # name, scores, best/second, matched patterns
@@ -73,8 +74,10 @@ class Preprocessor:
                 state.pending = None
                 slots = merge_slots(state.slots, new, pend["followup"], pend["intent"], state.intent)
                 state.intent, state.slots = pend["intent"], slots
+                state.last_text = pend.get("text_before", "")
                 return Preprocessed("ok", pend["intent"], dict(slots), intent_source="clarification",
-                                    followup=pend["followup"], notes=[f"'{pend['text']}' = {label}"])
+                                    followup=pend["followup"], keyword_text=state.last_text,
+                                    notes=[f"'{pend['text']}' = {label}"])
             state.pending = None                      # not an answer: treat as a new message
 
         ex = self.ex.extract(message, cache=state.slots)
@@ -116,16 +119,18 @@ class Preprocessor:
                         f" or {options[-1]}. Which one do you mean?")
             driver_slot = "driverId2" if "driverId" in ex.slots else "driverId"
             state.pending = {"text": amb["text"], "candidates": amb["candidates"], "intent": intent,
-                             "new_slots": dict(ex.slots), "followup": followup, "driver_slot": driver_slot}
+                             "new_slots": dict(ex.slots), "followup": followup, "driver_slot": driver_slot,
+                             "text_before": message}
             state.intent = intent
             return Preprocessed("clarify", intent, message=question, intent_source=source,
                                 followup=followup, extraction=ex, classifier=info)
 
         # 7. merge with the cache
         slots = merge_slots(state.slots, ex.slots, followup, intent, state.intent)
-        state.intent, state.slots = intent, slots
+        keyword_text = f"{state.last_text} {message}".strip() if source == "cache" else message
+        state.intent, state.slots, state.last_text = intent, slots, keyword_text
         return Preprocessed("ok", intent, dict(slots), intent_source=source, followup=followup,
-                            extraction=ex, classifier=info, notes=list(ex.notes))
+                            keyword_text=keyword_text, extraction=ex, classifier=info, notes=list(ex.notes))
 
 
 def _describe(res):

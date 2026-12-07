@@ -1,0 +1,15 @@
+{
+ "_doc": "Driver-and-race explanation cases (Section 6: at least 5, incl. one predicted podium and one predicted non-podium). 'ref' = a Milestone 1 reference case (artifacts/m1/reference_cases.json); 'message' = the chat path; 'manual' = the manual form.",
+ "cases": [
+  {"id": "ex01", "label": "Milestone 1 case: confident correct podium", "ref": "confident correct podium"},
+  {"id": "ex02", "label": "Milestone 1 case: missed podium (false negative)", "ref": "missed podium (false negative)"},
+  {"id": "ex03", "label": "Milestone 1 case: false alarm (false positive)", "ref": "false alarm (false positive)"},
+  {"id": "ex04", "label": "Chat: Norris at the 2024 Miami Grand Prix", "message": "Predict Norris at the 2024 Miami Grand Prix"},
+  {"id": "ex05", "label": "Chat with a value from the user: Leclerc, Monaco 2024, from pole", "message": "Will Leclerc finish on the podium in Monaco 2024 starting from pole?"},
+  {"id": "ex06", "label": "Manual form: a midfield driver starting 14th (no race chosen)",
+   "manual": {"grid": 14, "field_size": 20, "quali_pos": 14, "quali_gap_pct": 1.1, "drv_podium_last10": 0.0,
+              "drv_finish_last5": 11.4, "drv_podium_career": 0.02, "drv_races_before": 60, "con_podium_last10": 0.0,
+              "con_races_before": 300, "drv_std_pos": 13, "drv_std_points_share": 0.05, "con_std_pos": 7,
+              "con_std_points_share": 0.08}}
+ ]
+}

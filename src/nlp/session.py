@@ -40,33 +40,39 @@ class SessionState:
     slots: dict = field(default_factory=dict)
     pending: dict = None            # an unanswered clarification about an ambiguous name
     turns: int = 0
+    last_text: str = ""             # wording of the question the cached intent came from
 
     def snapshot(self):
         return {"intent": self.intent, "slots": deepcopy(self.slots), "pending": deepcopy(self.pending)}
 
     def readable(self, gaz):
         """The cache as the UI shows it."""
-        s, out = self.slots, {}
-        if self.intent:
-            out["intent"] = self.intent
-        if "driverId" in s:
-            out["driver"] = gaz.driver_name(s["driverId"])
-        if "driverId2" in s:
-            out["driver 2"] = gaz.driver_name(s["driverId2"])
-        if "constructorId" in s:
-            out["team"] = gaz.constructor_name(s["constructorId"])
-        if "circuitId" in s:
-            out["circuit"] = gaz.circuit_name(s["circuitId"])
-        if "raceName" in s:
-            out["race"] = s["raceName"]
-        if "year" in s:
-            out["season"] = s["year"]
-        if "yearFrom" in s or "yearTo" in s:
-            out["seasons"] = f"{s.get('yearFrom', '…')}–{s.get('yearTo', '…')}"
-        for k in DETAIL_SLOTS:
-            if k in s:
-                out[k] = s[k]
+        out = {"intent": self.intent} if self.intent else {}
+        out.update(readable_slots(self.slots, gaz))
         return out
+
+
+def readable_slots(s, gaz):
+    """Slots with names instead of ids (for the UI, the prompt and the logs)."""
+    out = {}
+    if "driverId" in s:
+        out["driver"] = gaz.driver_name(s["driverId"])
+    if "driverId2" in s:
+        out["driver 2"] = gaz.driver_name(s["driverId2"])
+    if "constructorId" in s:
+        out["team"] = gaz.constructor_name(s["constructorId"])
+    if "circuitId" in s:
+        out["circuit"] = gaz.circuit_name(s["circuitId"])
+    if "raceName" in s:
+        out["race"] = s["raceName"]
+    if "year" in s:
+        out["season"] = s["year"]
+    if "yearFrom" in s or "yearTo" in s:
+        out["seasons"] = f"{s.get('yearFrom', '…')}–{s.get('yearTo', '…')}"
+    for k in DETAIL_SLOTS:
+        if k in s:
+            out[k] = s[k]
+    return out
 
 
 def merge_slots(cached, new, followup, intent, prev_intent):

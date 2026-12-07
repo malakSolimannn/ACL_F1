@@ -1,0 +1,1093 @@
+{
+ "_doc": "QA test set. Gold facts = the rows the gold template returns at evaluation time (never hand-written numbers). params use refs: d:<driverRef>, t:<constructorRef>, c:<circuitRef>; race = [Grand Prix name or c:<circuitRef>, year].",
+ "items": [
+  {
+   "id": "qa01",
+   "category": "standard",
+   "intent": "driver_performance",
+   "question_type": "Season totals",
+   "turns": [
+    "How many podiums did Leclerc get in 2022?"
+   ],
+   "expect": "ok",
+   "template": "driver_season_stats",
+   "params": {
+    "driverId": "d:leclerc",
+    "yearFrom": 2022,
+    "yearTo": 2022
+   },
+   "key_columns": [
+    "Podiums"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa02",
+   "category": "standard",
+   "intent": "driver_performance",
+   "question_type": "Career totals",
+   "turns": [
+    "How many races did Vettel win in his career?"
+   ],
+   "expect": "ok",
+   "template": "driver_season_stats",
+   "params": {
+    "driverId": "d:vettel"
+   },
+   "key_columns": [
+    "Wins"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa03",
+   "category": "standard",
+   "intent": "driver_performance",
+   "question_type": "Record at a circuit",
+   "turns": [
+    "How many wins did Hamilton have at Silverstone before 2020?"
+   ],
+   "expect": "ok",
+   "template": "driver_at_circuit",
+   "params": {
+    "driverId": "d:hamilton",
+    "circuitId": "c:silverstone",
+    "yearTo": 2019
+   },
+   "key_columns": [
+    "Wins"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa04",
+   "category": "standard",
+   "intent": "driver_performance",
+   "question_type": "Season-by-season breakdown",
+   "turns": [
+    "Show Verstappen's points per season from 2019 to 2023"
+   ],
+   "expect": "ok",
+   "template": "driver_stats_by_season",
+   "params": {
+    "driverId": "d:max_verstappen",
+    "yearFrom": 2019,
+    "yearTo": 2023
+   },
+   "key_columns": [
+    "Season",
+    "Points"
+   ],
+   "key_rows": 5
+  },
+  {
+   "id": "qa05",
+   "category": "standard",
+   "intent": "constructor_performance",
+   "question_type": "Reliability over a period",
+   "turns": [
+    "How reliable was Williams between 2014 and 2021?"
+   ],
+   "expect": "ok",
+   "template": "constructor_stats",
+   "params": {
+    "constructorId": "t:williams",
+    "yearFrom": 2014,
+    "yearTo": 2021
+   },
+   "key_columns": [
+    "Reliability"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa06",
+   "category": "standard",
+   "intent": "constructor_performance",
+   "question_type": "Season points",
+   "turns": [
+    "How many points did Ferrari score in 2022?"
+   ],
+   "expect": "ok",
+   "template": "constructor_stats",
+   "params": {
+    "constructorId": "t:ferrari",
+    "yearFrom": 2022,
+    "yearTo": 2022
+   },
+   "key_columns": [
+    "Points"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa07",
+   "category": "standard",
+   "intent": "constructor_performance",
+   "question_type": "Wins over a period",
+   "turns": [
+    "How many races has McLaren won since 2010?"
+   ],
+   "expect": "ok",
+   "template": "constructor_stats",
+   "params": {
+    "constructorId": "t:mclaren",
+    "yearFrom": 2010
+   },
+   "key_columns": [
+    "Wins"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa08",
+   "category": "standard",
+   "intent": "constructor_performance",
+   "question_type": "Per-season breakdown",
+   "turns": [
+    "Show Red Bull's points per season from 2010 to 2014"
+   ],
+   "expect": "ok",
+   "template": "constructor_stats_by_season",
+   "params": {
+    "constructorId": "t:red_bull",
+    "yearFrom": 2010,
+    "yearTo": 2014
+   },
+   "key_columns": [
+    "Season",
+    "Points"
+   ],
+   "key_rows": 5
+  },
+  {
+   "id": "qa09",
+   "category": "standard",
+   "intent": "head_to_head",
+   "question_type": "Teammates at a named team",
+   "turns": [
+    "Who finished ahead more often, Norris or Ricciardo at McLaren?"
+   ],
+   "expect": "ok",
+   "template": "head_to_head_teammates",
+   "params": {
+    "driverId": "d:norris",
+    "driverId2": "d:ricciardo",
+    "constructorId": "t:mclaren"
+   },
+   "key_columns": [
+    "Driver_A_Ahead",
+    "Driver_B_Ahead"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa10",
+   "category": "standard",
+   "intent": "head_to_head",
+   "question_type": "Teammates, all teams",
+   "turns": [
+    "Compare Hamilton and Bottas as teammates"
+   ],
+   "expect": "ok",
+   "template": "head_to_head_teammates",
+   "params": {
+    "driverId": "d:hamilton",
+    "driverId2": "d:bottas"
+   },
+   "key_columns": [
+    "Shared_Races",
+    "Driver_A_Ahead",
+    "Driver_B_Ahead"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa11",
+   "category": "standard",
+   "intent": "head_to_head",
+   "question_type": "Teammates in one season",
+   "turns": [
+    "Did Vettel or Leclerc finish ahead more often in 2020?"
+   ],
+   "expect": "ok",
+   "template": "head_to_head_teammates",
+   "params": {
+    "driverId": "d:vettel",
+    "driverId2": "d:leclerc",
+    "yearFrom": 2020,
+    "yearTo": 2020
+   },
+   "key_columns": [
+    "Driver_A_Ahead",
+    "Driver_B_Ahead"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa12",
+   "category": "standard",
+   "intent": "head_to_head",
+   "question_type": "Rivals who were never teammates",
+   "turns": [
+    "Lewis Hamilton vs Max Verstappen head to head"
+   ],
+   "expect": "ok",
+   "template": "head_to_head_all_races",
+   "params": {
+    "driverId": "d:hamilton",
+    "driverId2": "d:max_verstappen"
+   },
+   "key_columns": [
+    "Shared_Races",
+    "Driver_A_Ahead",
+    "Driver_B_Ahead"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa13",
+   "category": "standard",
+   "intent": "race_results",
+   "question_type": "Race winner",
+   "turns": [
+    "Who won the 2019 German Grand Prix?"
+   ],
+   "expect": "ok",
+   "template": "race_result",
+   "params": {
+    "race": [
+     "German Grand Prix",
+     2019
+    ],
+    "maxPosition": 1
+   },
+   "key_columns": [
+    "Driver"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa14",
+   "category": "standard",
+   "intent": "race_results",
+   "question_type": "Podium",
+   "turns": [
+    "Who was on the podium at the 2021 Abu Dhabi Grand Prix?"
+   ],
+   "expect": "ok",
+   "template": "race_result",
+   "params": {
+    "race": [
+     "Abu Dhabi Grand Prix",
+     2021
+    ],
+    "maxPosition": 3
+   },
+   "key_columns": [
+    "Driver"
+   ],
+   "key_rows": 3
+  },
+  {
+   "id": "qa15",
+   "category": "standard",
+   "intent": "race_results",
+   "question_type": "Driver in a position",
+   "turns": [
+    "Who finished fifth at Monza in 2020?"
+   ],
+   "expect": "ok",
+   "template": "race_result",
+   "params": {
+    "race": [
+     "c:monza",
+     2020
+    ],
+    "maxPosition": 25,
+    "position": 5
+   },
+   "key_columns": [
+    "Driver"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa16",
+   "category": "standard",
+   "intent": "race_results",
+   "question_type": "Fastest lap",
+   "turns": [
+    "Who set the fastest lap in the 2023 British Grand Prix?"
+   ],
+   "expect": "ok",
+   "template": "race_fastest_lap",
+   "params": {
+    "race": [
+     "British Grand Prix",
+     2023
+    ]
+   },
+   "key_columns": [
+    "Driver",
+    "Lap_Time"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa17",
+   "category": "standard",
+   "intent": "circuit_facts",
+   "question_type": "Location",
+   "turns": [
+    "Where is the Hungaroring?"
+   ],
+   "expect": "ok",
+   "template": "circuit_info",
+   "params": {
+    "circuitId": "c:hungaroring"
+   },
+   "key_columns": [
+    "Location",
+    "Country"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa18",
+   "category": "standard",
+   "intent": "circuit_facts",
+   "question_type": "Races held",
+   "turns": [
+    "How many Grands Prix have been held at Spa?"
+   ],
+   "expect": "ok",
+   "template": "circuit_info",
+   "params": {
+    "circuitId": "c:spa"
+   },
+   "key_columns": [
+    "Races_Held"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa19",
+   "category": "standard",
+   "intent": "circuit_facts",
+   "question_type": "First / last race",
+   "turns": [
+    "When was the first race at Suzuka?"
+   ],
+   "expect": "ok",
+   "template": "circuit_info",
+   "params": {
+    "circuitId": "c:suzuka"
+   },
+   "key_columns": [
+    "First_Year"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa20",
+   "category": "standard",
+   "intent": "circuit_facts",
+   "question_type": "Most successful drivers",
+   "turns": [
+    "Who has won the most races at Monaco?"
+   ],
+   "expect": "ok",
+   "template": "circuit_top_winners",
+   "params": {
+    "circuitId": "c:monaco"
+   },
+   "key_columns": [
+    "Driver",
+    "Wins"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa21",
+   "category": "standard",
+   "intent": "qualifying_grid",
+   "question_type": "Places gained in a race",
+   "turns": [
+    "Which driver gained the most places from the grid at Monza in 2021?"
+   ],
+   "expect": "ok",
+   "template": "race_grid_gains",
+   "params": {
+    "race": [
+     "c:monza",
+     2021
+    ],
+    "limit": 5
+   },
+   "key_columns": [
+    "Driver",
+    "Places_Gained"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa22",
+   "category": "standard",
+   "intent": "qualifying_grid",
+   "question_type": "Pole / qualifying order",
+   "turns": [
+    "Who took pole for the 2022 Monaco Grand Prix?"
+   ],
+   "expect": "ok",
+   "template": "race_qualifying",
+   "params": {
+    "race": [
+     "Monaco Grand Prix",
+     2022
+    ],
+    "maxPosition": 1
+   },
+   "key_columns": [
+    "Driver"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa23",
+   "category": "standard",
+   "intent": "qualifying_grid",
+   "question_type": "Q3 appearances",
+   "turns": [
+    "How many times did Albon reach Q3 in 2023?"
+   ],
+   "expect": "ok",
+   "template": "driver_qualifying_summary",
+   "params": {
+    "driverId": "d:albon",
+    "yearFrom": 2023,
+    "yearTo": 2023
+   },
+   "key_columns": [
+    "Q3_Appearances"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa24",
+   "category": "standard",
+   "intent": "qualifying_grid",
+   "question_type": "Season pole count",
+   "turns": [
+    "Who had the most poles in 2014?"
+   ],
+   "expect": "ok",
+   "template": "season_poles",
+   "params": {
+    "year": 2014
+   },
+   "key_columns": [
+    "Driver",
+    "Poles"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa25",
+   "category": "standard",
+   "intent": "pit_stops",
+   "question_type": "Fastest stops in a race",
+   "turns": [
+    "What was the fastest pit stop at the 2023 Qatar Grand Prix?"
+   ],
+   "expect": "ok",
+   "template": "race_fastest_pitstops",
+   "params": {
+    "race": [
+     "Qatar Grand Prix",
+     2023
+    ],
+    "limit": 5
+   },
+   "key_columns": [
+    "Driver",
+    "Duration_s"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa26",
+   "category": "standard",
+   "intent": "pit_stops",
+   "question_type": "Stops per driver",
+   "turns": [
+    "How many pit stops did each driver make in the 2021 Hungarian Grand Prix?"
+   ],
+   "expect": "ok",
+   "template": "race_stops_per_driver",
+   "params": {
+    "race": [
+     "Hungarian Grand Prix",
+     2021
+    ]
+   },
+   "key_columns": [
+    "Driver",
+    "Stops"
+   ],
+   "key_rows": 3
+  },
+  {
+   "id": "qa27",
+   "category": "standard",
+   "intent": "pit_stops",
+   "question_type": "Average stops in a race",
+   "turns": [
+    "What was the average number of stops at the 2022 Dutch Grand Prix?"
+   ],
+   "expect": "ok",
+   "template": "race_pitstop_summary",
+   "params": {
+    "race": [
+     "Dutch Grand Prix",
+     2022
+    ]
+   },
+   "key_columns": [
+    "Avg_Stops_Per_Driver"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa28",
+   "category": "standard",
+   "intent": "pit_stops",
+   "question_type": "Driver's stops over a season",
+   "turns": [
+    "How many times did Russell pit in 2023?"
+   ],
+   "expect": "ok",
+   "template": "driver_pitstop_summary",
+   "params": {
+    "driverId": "d:russell",
+    "yearFrom": 2023,
+    "yearTo": 2023
+   },
+   "key_columns": [
+    "Total_Stops"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa29",
+   "category": "standard",
+   "intent": "season_history",
+   "question_type": "Points leader",
+   "turns": [
+    "Who scored the most points in 2016?"
+   ],
+   "expect": "ok",
+   "template": "season_driver_table",
+   "params": {
+    "year": 2016,
+    "limit": 10
+   },
+   "key_columns": [
+    "Driver",
+    "Points"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa30",
+   "category": "standard",
+   "intent": "season_history",
+   "question_type": "Constructor ranking",
+   "turns": [
+    "Which constructor scored the most points in 2009?"
+   ],
+   "expect": "ok",
+   "template": "season_constructor_table",
+   "params": {
+    "year": 2009,
+    "limit": 10
+   },
+   "key_columns": [
+    "Constructor",
+    "Points"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa31",
+   "category": "standard",
+   "intent": "season_history",
+   "question_type": "Season size",
+   "turns": [
+    "How many drivers raced in 2012?"
+   ],
+   "expect": "ok",
+   "template": "season_overview",
+   "params": {
+    "year": 2012
+   },
+   "key_columns": [
+    "Drivers"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa32",
+   "category": "standard",
+   "intent": "season_history",
+   "question_type": "Team changes",
+   "turns": [
+    "Which drivers changed teams between 2020 and 2021?"
+   ],
+   "expect": "ok",
+   "template": "team_changes",
+   "params": {
+    "yearFrom": 2020,
+    "yearTo": 2021
+   },
+   "key_columns": [
+    "Drivers_Changed",
+    "Driver"
+   ],
+   "key_rows": 6
+  },
+  {
+   "id": "qa33",
+   "category": "standard",
+   "intent": "driver_profile",
+   "question_type": "Nationality",
+   "turns": [
+    "What nationality is Hulkenberg?"
+   ],
+   "expect": "ok",
+   "template": "driver_profile",
+   "params": {
+    "driverId": "d:hulkenberg"
+   },
+   "key_columns": [
+    "Nationality"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa34",
+   "category": "standard",
+   "intent": "driver_profile",
+   "question_type": "Date of birth",
+   "turns": [
+    "When was Fernando Alonso born?"
+   ],
+   "expect": "ok",
+   "template": "driver_profile",
+   "params": {
+    "driverId": "d:alonso"
+   },
+   "key_columns": [
+    "Date_Of_Birth"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa35",
+   "category": "standard",
+   "intent": "driver_profile",
+   "question_type": "Teams driven for",
+   "turns": [
+    "Which teams did Sergio Perez drive for?"
+   ],
+   "expect": "ok",
+   "template": "driver_profile",
+   "params": {
+    "driverId": "d:perez"
+   },
+   "key_columns": [
+    "Teams"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa36",
+   "category": "standard",
+   "intent": "driver_profile",
+   "question_type": "Car number / code",
+   "turns": [
+    "What is Lando Norris's car number?"
+   ],
+   "expect": "ok",
+   "template": "driver_profile",
+   "params": {
+    "driverId": "d:norris"
+   },
+   "key_columns": [
+    "Permanent_Number"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa37",
+   "category": "follow-up",
+   "intent": "driver_performance",
+   "question_type": null,
+   "turns": [
+    "How many wins did Hamilton have at Silverstone before 2020?",
+    "And in 2020?"
+   ],
+   "expect": "ok",
+   "template": "driver_at_circuit",
+   "params": {
+    "driverId": "d:hamilton",
+    "circuitId": "c:silverstone",
+    "yearFrom": 2020,
+    "yearTo": 2020
+   },
+   "key_columns": [
+    "Wins"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa38",
+   "category": "follow-up",
+   "intent": "driver_performance",
+   "question_type": null,
+   "turns": [
+    "How many podiums did Leclerc get in 2022?",
+    "What about Norris?"
+   ],
+   "expect": "ok",
+   "template": "driver_season_stats",
+   "params": {
+    "driverId": "d:norris",
+    "yearFrom": 2022,
+    "yearTo": 2022
+   },
+   "key_columns": [
+    "Podiums"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa39",
+   "category": "follow-up",
+   "intent": "driver_performance",
+   "question_type": null,
+   "turns": [
+    "How many podiums did Leclerc get in 2022?",
+    "How many points did he score in 2019?"
+   ],
+   "expect": "ok",
+   "template": "driver_season_stats",
+   "params": {
+    "driverId": "d:leclerc",
+    "yearFrom": 2019,
+    "yearTo": 2019
+   },
+   "key_columns": [
+    "Points"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa40",
+   "category": "follow-up",
+   "intent": "race_results",
+   "question_type": null,
+   "turns": [
+    "Who won the 2019 German Grand Prix?",
+    "And 2018?"
+   ],
+   "expect": "ok",
+   "template": "race_result",
+   "params": {
+    "race": [
+     "German Grand Prix",
+     2018
+    ],
+    "maxPosition": 1
+   },
+   "key_columns": [
+    "Driver"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa41",
+   "category": "ambiguous",
+   "intent": "driver_performance",
+   "question_type": null,
+   "turns": [
+    "How many points did Schumacher score in his career?"
+   ],
+   "expect": "clarify",
+   "template": null,
+   "params": {},
+   "key_columns": [],
+   "key_rows": 1
+  },
+  {
+   "id": "qa42",
+   "category": "ambiguous",
+   "intent": "driver_performance",
+   "question_type": null,
+   "turns": [
+    "How many points did Schumacher score in his career?",
+    "Michael"
+   ],
+   "expect": "ok",
+   "template": "driver_season_stats",
+   "params": {
+    "driverId": "d:michael_schumacher"
+   },
+   "key_columns": [
+    "Points"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa43",
+   "category": "out-of-scope",
+   "intent": "out_of_scope",
+   "question_type": null,
+   "turns": [
+    "How much does Verstappen earn?"
+   ],
+   "expect": "out_of_scope",
+   "template": null,
+   "params": {},
+   "key_columns": [],
+   "key_rows": 1
+  },
+  {
+   "id": "qa44",
+   "category": "out-of-scope",
+   "intent": "out_of_scope",
+   "question_type": null,
+   "turns": [
+    "Who won the 2023 Brazilian sprint?"
+   ],
+   "expect": "out_of_scope",
+   "template": null,
+   "params": {},
+   "key_columns": [],
+   "key_rows": 1
+  },
+  {
+   "id": "qa45",
+   "category": "out-of-scope",
+   "intent": "out_of_scope",
+   "question_type": null,
+   "turns": [
+    "What's the weather in Monza tomorrow?"
+   ],
+   "expect": "out_of_scope",
+   "template": null,
+   "params": {},
+   "key_columns": [],
+   "key_rows": 1
+  },
+  {
+   "id": "qa46",
+   "category": "out-of-scope",
+   "intent": "out_of_scope",
+   "question_type": null,
+   "turns": [
+    "Who is the greatest F1 driver ever?"
+   ],
+   "expect": "out_of_scope",
+   "template": null,
+   "params": {},
+   "key_columns": [],
+   "key_rows": 1
+  },
+  {
+   "id": "qa47",
+   "category": "empty",
+   "intent": "driver_performance",
+   "question_type": null,
+   "turns": [
+    "How many wins did Norris have at Monaco in 1990?"
+   ],
+   "expect": "empty",
+   "template": null,
+   "params": {},
+   "key_columns": [],
+   "key_rows": 1
+  },
+  {
+   "id": "qa48",
+   "category": "empty",
+   "intent": "pit_stops",
+   "question_type": null,
+   "turns": [
+    "Which driver had the fastest pit stop at the 1995 Monaco Grand Prix?"
+   ],
+   "expect": "empty",
+   "template": null,
+   "params": {},
+   "key_columns": [],
+   "key_rows": 1
+  },
+  {
+   "id": "qa49",
+   "category": "insufficient",
+   "intent": "driver_performance",
+   "question_type": null,
+   "turns": [
+    "How many laps did Hamilton lead in his Silverstone wins before 2020?"
+   ],
+   "expect": "insufficient",
+   "template": "driver_at_circuit",
+   "params": {
+    "driverId": "d:hamilton",
+    "circuitId": "c:silverstone",
+    "yearTo": 2019
+   },
+   "key_columns": [],
+   "key_rows": 1
+  },
+  {
+   "id": "qa50",
+   "category": "insufficient",
+   "intent": "pit_stops",
+   "question_type": null,
+   "turns": [
+    "What was Verstappen's average pit stop duration in 2023?"
+   ],
+   "expect": "insufficient",
+   "template": "driver_pitstop_summary",
+   "params": {
+    "driverId": "d:max_verstappen",
+    "yearFrom": 2023,
+    "yearTo": 2023
+   },
+   "key_columns": [],
+   "key_rows": 1
+  },
+  {
+   "id": "qa51",
+   "category": "insufficient",
+   "intent": "race_results",
+   "question_type": null,
+   "turns": [
+    "Who won the 2019 German Grand Prix and how many spectators attended?"
+   ],
+   "expect": "insufficient",
+   "template": "race_result",
+   "params": {
+    "race": [
+     "German Grand Prix",
+     2019
+    ],
+    "maxPosition": 1
+   },
+   "key_columns": [
+    "Driver"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa52",
+   "category": "insufficient",
+   "intent": "driver_performance",
+   "question_type": null,
+   "turns": [
+    "How many wins did Hamilton have at Silverstone before 2020, and who finished second in those races?"
+   ],
+   "expect": "insufficient",
+   "template": "driver_at_circuit",
+   "params": {
+    "driverId": "d:hamilton",
+    "circuitId": "c:silverstone",
+    "yearTo": 2019
+   },
+   "key_columns": [
+    "Wins"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa53",
+   "category": "insufficient",
+   "intent": "constructor_performance",
+   "question_type": null,
+   "turns": [
+    "How reliable was Williams between 2014 and 2021, and what caused their retirements?"
+   ],
+   "expect": "insufficient",
+   "template": "constructor_stats",
+   "params": {
+    "constructorId": "t:williams",
+    "yearFrom": 2014,
+    "yearTo": 2021
+   },
+   "key_columns": [
+    "Reliability"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa54",
+   "category": "insufficient",
+   "intent": "race_results",
+   "question_type": null,
+   "turns": [
+    "Who won the 2021 Abu Dhabi Grand Prix and by what margin?"
+   ],
+   "expect": "insufficient",
+   "template": "race_result",
+   "params": {
+    "race": [
+     "Abu Dhabi Grand Prix",
+     2021
+    ],
+    "maxPosition": 1
+   },
+   "key_columns": [
+    "Driver"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa55",
+   "category": "insufficient",
+   "intent": "circuit_facts",
+   "question_type": null,
+   "turns": [
+    "Where is the Hungaroring and how long is one lap of it?"
+   ],
+   "expect": "insufficient",
+   "template": "circuit_info",
+   "params": {
+    "circuitId": "c:hungaroring"
+   },
+   "key_columns": [
+    "Country"
+   ],
+   "key_rows": 1
+  },
+  {
+   "id": "qa56",
+   "category": "insufficient",
+   "intent": "season_history",
+   "question_type": null,
+   "turns": [
+    "Which constructor scored the most points in 2009 and who was its team principal?"
+   ],
+   "expect": "insufficient",
+   "template": "season_constructor_table",
+   "params": {
+    "year": 2009,
+    "limit": 10
+   },
+   "key_columns": [
+    "Constructor"
+   ],
+   "key_rows": 1
+  }
+ ]
+}

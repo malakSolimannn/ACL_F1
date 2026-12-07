@@ -1,0 +1,90 @@
+{
+  "prompt": "v1",
+  "system": {
+    "oos_refusal": 1.0,
+    "empty_said_no_data": 1.0,
+    "ambiguity_asked": 1.0,
+    "retrieval_correct": 1.0,
+    "items": 56
+  },
+  "models": {
+    "gpt-oss-120b|zero": {
+      "answers": 49,
+      "api_failures": 0,
+      "correctness": 1.0,
+      "fully_correct": 1.0,
+      "faithfulness": 1.0,
+      "insufficient_handled": 1.0,
+      "needless_caveat": 0.0,
+      "causal_hint_rate": 0.0204,
+      "latency_ms": 918.6816,
+      "input_tokens": 550.2653,
+      "output_tokens": 95.7755
+    },
+    "gpt-oss-120b|few": {
+      "answers": 49,
+      "api_failures": 0,
+      "correctness": 1.0,
+      "fully_correct": 1.0,
+      "faithfulness": 1.0,
+      "insufficient_handled": 1.0,
+      "needless_caveat": 0.0,
+      "causal_hint_rate": 0.0204,
+      "latency_ms": 1157.6612,
+      "input_tokens": 1936.2653,
+      "output_tokens": 83.102
+    },
+    "gpt-oss-20b|zero": {
+      "answers": 49,
+      "api_failures": 0,
+      "correctness": 0.9787,
+      "fully_correct": 0.9787,
+      "faithfulness": 1.0,
+      "insufficient_handled": 0.75,
+      "needless_caveat": 0.0244,
+      "causal_hint_rate": 0.0204,
+      "latency_ms": 776.9571,
+      "input_tokens": 550.2653,
+      "output_tokens": 91.9796
+    },
+    "gpt-oss-20b|few": {
+      "answers": 49,
+      "api_failures": 0,
+      "correctness": 1.0,
+      "fully_correct": 1.0,
+      "faithfulness": 1.0,
+      "insufficient_handled": 0.875,
+      "needless_caveat": 0.0244,
+      "causal_hint_rate": 0.0204,
+      "latency_ms": 1064.8592,
+      "input_tokens": 1936.2653,
+      "output_tokens": 78.7551
+    },
+    "qwen3.8-27b|zero": {
+      "answers": 49,
+      "api_failures": 0,
+      "correctness": 1.0,
+      "fully_correct": 1.0,
+      "faithfulness": 1.0,
+      "insufficient_handled": 1.0,
+      "needless_caveat": 0.0,
+      "causal_hint_rate": 0.0204,
+      "latency_ms": 855.3531,
+      "input_tokens": 524.8163,
+      "output_tokens": 53.3878
+    },
+    "qwen3.8-27b|few": {
+      "answers": 49,
+      "api_failures": 0,
+      "correctness": 1.0,
+      "fully_correct": 1.0,
+      "faithfulness": 0.9796,
+      "insufficient_handled": 1.0,
+      "needless_caveat": 0.0,
+      "causal_hint_rate": 0.0204,
+      "latency_ms": 1141.8367,
+      "input_tokens": 2005.8163,
+      "output_tokens": 55.3673
+    }
+  }
+}

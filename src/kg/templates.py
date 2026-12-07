@@ -378,6 +378,7 @@ OPTIONAL MATCH (r:Race)-[:AT_CIRCUIT]->(c)
 WHERE ($yearFrom IS NULL OR r.year >= $yearFrom)
   AND ($yearTo IS NULL OR r.year <= $yearTo)
   AND ($beforeDate IS NULL OR r.date < $beforeDate)
+WITH c, r ORDER BY r.date ASC
 WITH c, count(r) AS Races_Held, min(r.year) AS First_Year, max(r.year) AS Last_Year,
      collect(DISTINCT r.name) AS Race_Names
 RETURN c.circuit_name AS Circuit, c.circuit_loc AS Location, c.circuit_country AS Country,
@@ -682,6 +683,7 @@ _add(Template(
     cypher="""
 MATCH (r:Race {raceId: $raceId})<-[:FOR_RACE]-(p:PitStop)-[:BY_DRIVER]->(d:Driver)
 WHERE ($driverId IS NULL OR d.driverId = $driverId)
+WITH r, d, p ORDER BY p.lap ASC
 WITH r, d, count(p) AS Stops, min(p.milliseconds) AS Fastest_Stop_ms,
      collect(p.lap) AS Laps
 RETURN r.name AS Race, r.year AS Year, d.forename + ' ' + d.surname AS Driver,
@@ -847,7 +849,7 @@ _add(Template(
 MATCH (d:Driver {driverId: $driverId})
 OPTIONAL MATCH (d)<-[:BY_DRIVER]-(res:Result)-[:FOR_RACE]->(r:Race)
 OPTIONAL MATCH (res)-[:FOR_CONSTRUCTOR]->(k:Constructor)
-WITH d, res, r, k ORDER BY r.date ASC
+WITH d, res, r, k ORDER BY r.date ASC, k.constructor_name ASC
 WITH d,
      min(r.year) AS First_Season,
      max(r.year) AS Last_Season,

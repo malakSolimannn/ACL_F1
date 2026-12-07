@@ -73,3 +73,10 @@ def test_prediction_slots_only_for_prediction():
     assert p.intent == "podium_prediction" and p.slots["grid"] == 3
     (q,), _ = chat(["Who started from pole at Monza in 2021?"])
     assert "grid" not in q.slots
+
+
+def test_follow_up_keeps_the_question_wording_for_the_router():
+    (a, b), _ = chat(["Who won the 2019 German Grand Prix?", "And 2018?"])
+    assert "Who won" in b.keyword_text and "2018" in b.keyword_text
+    (a, b), _ = chat(["Who won the 2019 German Grand Prix?", "How many podiums did Leclerc get in 2022?"])
+    assert b.keyword_text == "How many podiums did Leclerc get in 2022?"
