@@ -4,6 +4,9 @@ A Formula 1 assistant that answers questions from the Milestone 2 Neo4j knowledg
 fixed Cypher templates and two language models side by side) and explains podium predictions of the
 saved Milestone 1 model.
 
+**Report:** [`docs/Milestone3_Report.pdf`](docs/Milestone3_Report.pdf) - architecture, question types, intent
+comparison, LLM comparison, qualitative sheet, error analysis, before-and-after, improvements, limitations.
+
 ## Run the application
 
 ```bash
@@ -118,6 +121,7 @@ cp config.example.txt config.txt                       # then put the real URI /
 |---|---|
 | The application | `streamlit run app.py` |
 | App tests (core + the Streamlit app run headless) | `pytest -q tests/test_app.py` |
+| Qualitative sheet summary (after both raters' scores are in the two sheets) | `python -m scripts.qualitative_summary` |
 
 API keys go in `config.txt` (e.g. `GROQ_API_KEY=...`) or environment variables; `config.txt` is git-ignored.
 
